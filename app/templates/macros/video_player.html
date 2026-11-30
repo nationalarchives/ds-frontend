@@ -1,0 +1,31 @@
+{% macro video_player(properties) %}
+  {%- set title = properties.title if 'title' in properties else 'Video' %}
+  {%- set id = properties.id if 'id' in properties else '1' %}
+  {%- set media_url = properties.media_url if 'media_url' in properties else '' %}
+  {%- set media_mime_type = properties.media_mime_type if 'media_mime_type' in properties else '' %}
+  {%- set thumbnail = properties.thumbnail if 'thumbnail' in properties else {} %}
+  {%- set transcript = properties.transcript if 'transcript' in properties else '' %}
+  {%- set subtitles_file = properties.subtitles_file if 'subtitles_file' in properties else '' %}
+  {%- set chapters_file = properties.chapters_file if 'chapters_file' in properties else '' %}
+  {%- set classes = properties.classes if 'classes' in properties else '' %}
+  <div class="{{ classes }}" itemscope itemtype="https://schema.org/VideoObject">
+    <video-player role="region" aria-label="Video: {{ title }}">
+      <video-neutral-skin>
+        <video id="media-{{ id }}" controls{%- if transcript %} aria-label="Transcript provided below"{%- endif %}{% if thumbnail %} poster="{{ thumbnail.jpeg.full_url }}"{% endif %}>
+          <source src="{{ media_url }}" type="{{ media_mime_type }}">
+          {% if subtitles_file %}
+          <track kind="captions" src="{{ subtitles_file }}" srclang="en" label="English" default>
+          {% endif %}
+          {% if chapters_file %}
+          <track kind="chapters" src="{{ chapters_file }}" srclang="en">
+          {% endif %}
+          <p>Your browser doesn't support HTML5 video. <a href="{{ media_url }}">Download the video file</a>.</p>
+        </video>
+      </video-neutral-skin>
+    </video-player>
+    <meta itemprop="name" content="{{ title }}">
+    <meta itemprop="contentUrl" content="{{ media_url }}">
+    {%- set video_page_url = url_for('wagtail.audio_video_page', media_type='video', media_uuid=id) %}
+    <meta itemprop="url" content="{{ video_page_url }}">
+  </div>
+{% endmacro %}

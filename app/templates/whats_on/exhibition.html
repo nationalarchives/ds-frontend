@@ -11,6 +11,7 @@
 {%- from 'macros/feedback.html' import feedback -%}
 {%- from 'macros/global_alert_banners.html' import global_alert_banners -%}
 {%- from 'macros/newsletter.html' import newsletter -%}
+{%- from 'macros/video_player.html' import video_player -%}
 {%- from 'macros/wagtail_blocks/media.html' import wagtailMedia -%}
 {%- from 'macros/wagtail_blocks/youtube_video.html' import wagtailYouTubeVideo -%}
 {%- from 'macros/wagtail_streamfield.html' import wagtail_streamfield -%}
@@ -330,35 +331,28 @@
         {% if video.type == 'youtube' %}
         {{ wagtailYouTubeVideo(video.value, video.id) }}
         {% elif video.type == 'media' %}
-        <div class="tna-!--margin-top-m" itemscope itemtype="https://schema.org/VideoObject">
-          <video id="video-{{ video.id }}" class="etna-video etna-video--selfhosted video-js"{% if video.value.thumbnail %} data-poster="{{ video.value.thumbnail.jpeg.full_url }}"{% endif %} controls{%- if video.value.media.transcript %} aria-label="Transcript provided below"{%- endif %}>
-            <source src="{{ video.value.media.file }}" type="{{ video.value.media.mime }}">
-            {% if video.value.media.subtitles_file %}
-            <track kind="captions" src="{{ video.value.media.subtitles_file }}" srclang="en" label="English" default>
-            {% endif %}
-            {% if video.value.media.chapters_file %}
-            <track kind="chapters" src="{{ video.value.media.chapters_file }}" srclang="en">
-            {% endif %}
-            <p>Your browser doesn't support HTML5 video. <a href="{{ video.value.media.url }}">Download the video file</a>.</p>
-          </video>
-
-          {%- if video.value.media.alternate_version_link %}
-          {%- set alt_version_text = 'alternative version of "' ~ page_data.video_title ~ '"' %}
-          {%- if video.value.media.alternate_version_type == 'Audio Described' %}
-            {%- set alt_version_text = 'audio described version of "' ~ page_data.video_title ~ '"' %}
-          {%- elif video.value.media.alternate_version_type == 'Subtitled' %}
-            {%- set alt_version_text = 'subtitled version of "' ~ page_data.video_title ~ '"' %}
-          {%- endif %}
-          <p class="tna-!--margin-top-xs">
-            <small>See the <a href="{{ video.value.media.alternate_version_link }}">{{ alt_version_text }}</a>.</small>
-          </p>
-          {%- endif %}
-
-          <meta itemprop="name" content="{{ video.value.title }}">
-          <meta itemprop="contentUrl" content="{{ video.value.media.file }}">
-          {%- set video_page_url = url_for('wagtail.audio_video_page', media_type=video.value.media.type, media_uuid=video.value.media.uuid, _external=True, _scheme='https') %}
-          <meta itemprop="url" content="{{ video_page_url }}">
-        </div>
+        {{ video_player({
+          'title': page_data.video_title,
+          'id': video.id,
+          'media_url': video.value.media.file,
+          'media_mime_type': video.value.media.mime,
+          'thumbnail': video.value.thumbnail,
+          'transcript': video.value.media.transcript,
+          'subtitles_file': video.value.media.subtitles_file,
+          'chapters_file': video.value.media.chapters_file,
+          'classes': 'tna-!--margin-top-s'
+        }) }}
+        {%- if video.value.media.alternate_version_link %}
+        {%- set alt_version_text = 'alternative version of "' ~ page_data.video_title ~ '"' %}
+        {%- if video.value.media.alternate_version_type == 'Audio Described' %}
+          {%- set alt_version_text = 'audio described version of "' ~ page_data.video_title ~ '"' %}
+        {%- elif video.value.media.alternate_version_type == 'Subtitled' %}
+          {%- set alt_version_text = 'subtitled version of "' ~ page_data.video_title ~ '"' %}
+        {%- endif %}
+        <p class="tna-!--margin-top-xs">
+          <small>See the <a href="{{ video.value.media.alternate_version_link }}">{{ alt_version_text }}</a>.</small>
+        </p>
+        {%- endif %}
         {% endif %}
       </div>
     </div>

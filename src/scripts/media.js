@@ -17,7 +17,6 @@ const players = Array.from(
 
 document.querySelectorAll("video-neutral-skin").forEach((videoPlayerSkin) => {
   videoPlayerSkin.shadowRoot
-    // ?.querySelectorAll("media-mute-button, media-cast-button")
     ?.querySelectorAll("media-mute-button")
     ?.forEach(($el) => $el.remove());
 });
