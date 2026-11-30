@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 
 {%- from 'macros/global_alert_banners.html' import global_alert_banners -%}
+{%- from 'macros/audio_player.html' import audio_player -%}
+{%- from 'macros/video_player.html' import video_player -%}
 
 {%- set pageTitle = media_data.title -%}
 {%- set video_page_url = url_for('wagtail.audio_video_page', media_type=media_data.media_type, media_uuid=media_data.uuid, _external=True, _scheme='https') %}
@@ -42,21 +44,29 @@
     <div class="tna-column tna-column--width-2-3 tna-column--full-small tna-column--full-tiny tna-!--margin-top-l">
       <div class="etna-media-sticky-wrapper">
         {% if media_data.media_type == 'audio' %}
-        <audio id="audiovideo" class="etna-audio video-js" controls{%- if media_data.transcript %} aria-label="Transcript provided below"{%- endif %}>
-          <source src="{{ media_data.url }}" type="{{ media_data.mime }}">
-          <p>Your browser doesn't support HTML5 audio. <a href="{{ media_data.url }}">Download the audio file</a>.</p>
-        </audio>
+          {{ audio_player({
+            'title': media_data.title,
+            'id': media_data.uuid,
+            'media_url': media_data.url,
+            'media_mime_type': media_data.mime,
+            'transcript': media_data.transcript,
+            'subtitles_file': media_data.subtitles_file,
+            'chapters_file': media_data.chapters_file,
+            'classes': 'tna-!--margin-top-s'
+          }) }}
+        
         {% elif media_data.media_type == 'video' %}
-        <video id="audiovideo" class="etna-video etna-video--selfhosted video-js" controls{%- if media_data.transcript %} aria-label="Transcript provided below"{%- endif %}>
-          <source src="{{ media_data.url }}" type="{{ media_data.mime }}" itemprop="contentUrl">
-          {% if media_data.subtitles_file %}
-          <track kind="captions" src="{{ media_data.subtitles_file }}" srclang="en" label="English" default>
-          {% endif %}
-          {% if media_data.chapters_file %}
-          <track kind="chapters" src="{{ media_data.chapters_file }}" srclang="en">
-          {% endif %}
-          <p>Your browser doesn't support HTML5 video. <a href="{{ media_data.url }}">Download the video file</a>.</p>
-        </video>
+          {{ video_player({
+            'title': media_data.title,
+            'id': media_data.uuid,
+            'media_url': media_data.url,
+            'media_mime_type': media_data.mime,
+            'thumbnail': media_data.thumbnail,
+            'transcript': media_data.transcript,
+            'subtitles_file': media_data.subtitles_file,
+            'chapters_file': media_data.chapters_file,
+            'classes': 'tna-!--margin-top-s'
+          }) }}
         {% else %}
         <p>Unknown format: {{ media_data.media_type }}</p>
         {% endif %}

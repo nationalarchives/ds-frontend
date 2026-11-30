@@ -1,4 +1,6 @@
 {%- from 'components/details/macro.html' import tnaDetails -%}
+{%- from 'macros/audio_player.html' import audio_player -%}
+{%- from 'macros/video_player.html' import video_player -%}
 
 {% macro wagtailMedia(block_value, id, itemHeadingLevel) %}
   <div class="tna-media-block"{% if block_value.media.type == 'audio' %} itemprop="audio" itemscope itemtype="https://schema.org/AudioObject"{% elif block_value.media.type == 'video' %} itemprop="video" itemscope itemtype="https://schema.org/VideoObject"{% endif %}>
@@ -24,14 +26,16 @@
         </div>
         {%- endif %}
       </div>
-      <audio-player class="tna-!--margin-top-s" role="region" aria-label="Audio: {{ block_value.title }}">
-        <audio-compat-skin style="--media-scale-unit: clamp(1rem, 0.779rem + 0.735vi, 1.25rem); --media-video-border-radius: 2px; --media-border-radius: 2px">
-          <audio id="media-{{ id }}" controls{%- if block_value.media.transcript %} aria-label="Transcript provided below"{%- endif %}>
-            <source src="{{ block_value.media.full_url }}" type="{{ block_value.media.mime }}">
-            <p>Your browser doesn't support HTML5 audio. <a href="{{ block_value.media.full_url }}">Download the audio file</a>.</p>
-          </audio>
-        </audio-compat-skin>
-      </audio-player>
+      {{ audio_player({
+        'title': block_value.title,
+        'id': id,
+        'media_url': block_value.media.full_url,
+        'media_mime_type': block_value.media.mime,
+        'transcript': block_value.media.transcript,
+        'subtitles_file': block_value.media.subtitles_file,
+        'chapters_file': block_value.media.chapters_file,
+        'classes': 'tna-!--margin-top-s'
+      }) }}
     </div>
     {%- elif block_value.media.type == 'video' %}
     <div class="tna-aside tna-aside--tight tna-background-contrast">
@@ -46,20 +50,17 @@
         {{ block_value.media.description | tna_html | safe }}
       </div>
       {%- endif %}
-      <video-player class="tna-!--margin-top-s" role="region" aria-label="Video: {{ block_value.title }}">
-        <video-neutral-skin style="--media-scale-unit: clamp(1rem, 0.779rem + 0.735vi, 1.25rem); --media-video-border-radius: 2px; --media-border-radius: 2px">
-          <video id="media-{{ id }}" controls{%- if block_value.media.transcript %} aria-label="Transcript provided below"{%- endif %}{% if block_value.thumbnail %} poster="{{ block_value.thumbnail.jpeg.full_url }}"{% endif %}>
-            <source src="{{ block_value.media.full_url }}" type="{{ block_value.media.mime }}">
-            {% if block_value.media.subtitles_file %}
-            <track kind="captions" src="{{ block_value.media.subtitles_file }}" srclang="en" label="English" default>
-            {% endif %}
-            {% if block_value.media.chapters_file %}
-            <track kind="chapters" src="{{ block_value.media.chapters_file }}" srclang="en">
-            {% endif %}
-            <p>Your browser doesn't support HTML5 video. <a href="{{ block_value.media.url }}">Download the video file</a>.</p>
-          </video>
-        </video-neutral-skin>
-      </video-player>
+      {{ video_player({
+        'title': block_value.title,
+        'id': id,
+        'media_url': block_value.media.full_url,
+        'media_mime_type': block_value.media.mime,
+        'thumbnail': block_value.thumbnail,
+        'transcript': block_value.media.transcript,
+        'subtitles_file': block_value.media.subtitles_file,
+        'chapters_file': block_value.media.chapters_file,
+        'classes': 'tna-!--margin-top-s'
+      }) }}
       
       {% if block_value.thumbnail %}
       <meta itemprop="thumbnailUrl" content="{{ block_value.thumbnail.jpeg.full_url }}">

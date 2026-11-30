@@ -132,6 +132,10 @@
   .media-chapter {
     margin-top: spacing.space(0.5);
   }
+
+  audio-compat-skin {
+    color-scheme: light only;
+  }
 }
 
 video-player,
@@ -141,27 +145,45 @@ audio-player {
 
 video-neutral-skin,
 audio-compat-skin {
-  border-radius: var(
-    --media-border-radius,
-    --media-video-border-radius,
-    bordersVars.$rounded-border-radius
-  );
-}
+  --media-scale-unit: clamp(1rem, 0.779rem + 0.735vi, 1.25rem);
+  --media-border-radius: 2px;
 
-video-neutral-skin {
+  border-radius: var(--media-border-radius);
+
+  transition: none;
+  // --media-accent-color: #dde5d5;
+
+  color-scheme: dark only;
+
+  &:focus-visible {
+    // box-shadow:
+    //   0 0 0 a11yVars.$focus-outline-inner-width colour.brand-colour("yellow"),
+    //   0 0 0 #{a11yVars.$focus-outline-total-width} colour.brand-colour("black") !important;
+
+    .tna-template--dark-theme & {
+      // box-shadow:
+      //   0 0 0 a11yVars.$focus-outline-inner-width colour.brand-colour("black"),
+      //   0 0 0 #{a11yVars.$focus-outline-total-width}
+      //     colour.brand-colour("yellow") !important;
+
+      color-scheme: light only;
+    }
+
+    .tna-template--system-theme & {
+      @media (prefers-color-scheme: dark) {
+        //   box-shadow:
+        //     0 0 0 a11yVars.$focus-outline-inner-width colour.brand-colour("black"),
+        //     0 0 0 #{a11yVars.$focus-outline-total-width}
+        //       colour.brand-colour("yellow") !important;
+
+        color-scheme: light only;
+      }
+    }
+  }
+
   &:focus,
-  &:focus-visible,
   &:focus-within {
     box-shadow: none !important;
-  }
-}
-
-audio-compat-skin {
-  &:focus,
-  &:focus-visible,
-  &:focus-within {
-    box-shadow: 0 0 0 a11yVars.$focus-outline-outer-width
-      colour.brand-colour("yellow") !important;
   }
 }
 
