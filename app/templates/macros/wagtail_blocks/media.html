@@ -28,7 +28,7 @@
       </div>
       {{ audio_player({
         'title': block_value.title,
-        'id': id,
+        'media_uuid': block_value.media.uuid,
         'media_url': block_value.media.full_url,
         'media_mime_type': block_value.media.mime,
         'transcript': block_value.media.transcript,
@@ -52,7 +52,7 @@
       {%- endif %}
       {{ video_player({
         'title': block_value.title,
-        'id': id,
+        'media_uuid': block_value.media.uuid,
         'media_url': block_value.media.full_url,
         'media_mime_type': block_value.media.mime,
         'thumbnail': block_value.thumbnail,
