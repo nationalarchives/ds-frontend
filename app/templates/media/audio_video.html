@@ -47,25 +47,23 @@
           {{ audio_player({
             'title': media_data.title,
             'id': media_data.uuid,
-            'media_url': media_data.url,
+            'media_url': media_data.full_url,
             'media_mime_type': media_data.mime,
             'transcript': media_data.transcript,
             'subtitles_file': media_data.subtitles_file,
-            'chapters_file': media_data.chapters_file,
-            'classes': 'tna-!--margin-top-s'
+            'chapters_file': media_data.chapters_file
           }) }}
         
         {% elif media_data.media_type == 'video' %}
           {{ video_player({
             'title': media_data.title,
             'id': media_data.uuid,
-            'media_url': media_data.url,
+            'media_url': media_data.full_url,
             'media_mime_type': media_data.mime,
             'thumbnail': media_data.thumbnail,
             'transcript': media_data.transcript,
             'subtitles_file': media_data.subtitles_file,
-            'chapters_file': media_data.chapters_file,
-            'classes': 'tna-!--margin-top-s'
+            'chapters_file': media_data.chapters_file
           }) }}
         {% else %}
         <p>Unknown format: {{ media_data.media_type }}</p>

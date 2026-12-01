@@ -1,5 +1,5 @@
 {% macro audio_player(properties) %}
-  {%- set title = properties.title if 'title' in properties else 'Audio' %}
+  {%- set title = ('Audio: ' ~ properties.title) if 'title' in properties else 'Audio' %}
   {%- set id = properties.id if 'id' in properties else '1' %}
   {%- set media_url = properties.media_url if 'media_url' in properties else '' %}
   {%- set media_mime_type = properties.media_mime_type if 'media_mime_type' in properties else '' %}
@@ -9,7 +9,7 @@
   {%- set chapters_file = properties.chapters_file if 'chapters_file' in properties else '' %}
   {%- set classes = properties.classes if 'classes' in properties else '' %}
   <div class="{{ classes }}" itemscope itemtype="https://schema.org/AudioObject">
-    <audio-player class="tna-!--margin-top-s" role="region" aria-label="Audio: {{ title }}">
+    <audio-player role="region" aria-label="{{ title }}">
       <audio-compat-skin>
         <audio id="media-{{ id }}" controls{%- if transcript %} aria-label="Transcript provided below"{%- endif %}>
           <source src="{{ media_url }}" type="{{ media_mime_type }}">
@@ -19,7 +19,7 @@
     </audio-player>
     <meta itemprop="name" content="{{ title }}">
     <meta itemprop="contentUrl" content="{{ media_url }}">
-    {%- set audio_page_url = url_for('wagtail.audio_video_page', media_type='audio', media_uuid=id) %}
+    {%- set audio_page_url = url_for('wagtail.audio_video_page', media_type='audio', media_uuid=id, external=True, _scheme='https') %}
     <meta itemprop="url" content="{{ audio_page_url }}">
   </div>
 {% endmacro %}
