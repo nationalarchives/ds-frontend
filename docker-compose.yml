@@ -9,6 +9,7 @@ services:
       - ENVIRONMENT_NAME=localhost
       - CONFIG=config.Develop
       - PROXY_DEPTH=1
+      - CONTAINER_IMAGE=local
       - BUILD_VERSION=local
       - DEBUG=true
       # - EXPLAIN_TEMPLATE_LOADING=true
