@@ -19,7 +19,7 @@
     </audio-player>
     <meta itemprop="name" content="{{ title }}">
     <meta itemprop="contentUrl" content="{{ media_url }}">
-    {%- set audio_page_url = url_for('wagtail.audio_video_page', media_type='audio', media_uuid=id, external=True, _scheme='https') %}
+    {%- set audio_page_url = url_for('wagtail.audio_video_page', media_type='audio', media_uuid=id, _external=True, _scheme='https') %}
     <meta itemprop="url" content="{{ audio_page_url }}">
   </div>
 {% endmacro %}
