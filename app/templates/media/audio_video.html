@@ -46,7 +46,7 @@
         {% if media_data.media_type == 'audio' %}
           {{ audio_player({
             'title': media_data.title,
-            'id': media_data.uuid,
+            'media_uuid': media_data.uuid,
             'media_url': media_data.full_url,
             'media_mime_type': media_data.mime,
             'transcript': media_data.transcript,
@@ -57,7 +57,7 @@
         {% elif media_data.media_type == 'video' %}
           {{ video_player({
             'title': media_data.title,
-            'id': media_data.uuid,
+            'media_uuid': media_data.uuid,
             'media_url': media_data.full_url,
             'media_mime_type': media_data.mime,
             'thumbnail': media_data.thumbnail,

@@ -136,6 +136,66 @@
   audio-compat-skin {
     color-scheme: light only !important;
   }
+
+  &__youtube {
+    width: 100%;
+    aspect-ratio: 16/9;
+
+    display: block;
+
+    position: relative;
+
+    &::before {
+      content: "";
+
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+
+      background: rgb(0 0 0 / 50%);
+    }
+
+    &-image {
+      width: 100%;
+
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    &-label {
+      position: absolute;
+      top: spacing.space(1);
+      right: spacing.space(1);
+      left: spacing.space(1);
+      z-index: 3;
+
+      color: #fff;
+      line-height: 1;
+      text-decoration: underline;
+    }
+
+    &-icon {
+      width: 7rem;
+      height: 7rem;
+
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 3;
+
+      transform: translate(-50%, -50%);
+
+      transition:
+        width 0.3s ease,
+        height 0.3s ease;
+    }
+
+    &:hover &-icon {
+      width: 8rem;
+      height: 8rem;
+    }
+  }
 }
 
 video-player,
