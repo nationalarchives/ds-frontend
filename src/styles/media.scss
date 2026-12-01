@@ -134,7 +134,7 @@
   }
 
   audio-compat-skin {
-    color-scheme: light only;
+    color-scheme: light only !important;
   }
 }
 
@@ -151,39 +151,31 @@ audio-compat-skin {
   border-radius: var(--media-border-radius);
 
   transition: none;
-  // --media-accent-color: #dde5d5;
 
   color-scheme: dark only;
-
-  &:focus-visible {
-    // box-shadow:
-    //   0 0 0 a11yVars.$focus-outline-inner-width colour.brand-colour("yellow"),
-    //   0 0 0 #{a11yVars.$focus-outline-total-width} colour.brand-colour("black") !important;
-
-    .tna-template--dark-theme & {
-      // box-shadow:
-      //   0 0 0 a11yVars.$focus-outline-inner-width colour.brand-colour("black"),
-      //   0 0 0 #{a11yVars.$focus-outline-total-width}
-      //     colour.brand-colour("yellow") !important;
-
-      color-scheme: light only;
-    }
-
-    .tna-template--system-theme & {
-      @media (prefers-color-scheme: dark) {
-        //   box-shadow:
-        //     0 0 0 a11yVars.$focus-outline-inner-width colour.brand-colour("black"),
-        //     0 0 0 #{a11yVars.$focus-outline-total-width}
-        //       colour.brand-colour("yellow") !important;
-
-        color-scheme: light only;
-      }
-    }
-  }
 
   &:focus,
   &:focus-within {
     box-shadow: none !important;
+  }
+}
+
+audio-compat-skin {
+  .tna-template--dark-theme & {
+    color-scheme: light only;
+  }
+
+  .tna-template--system-theme & {
+    @media (prefers-color-scheme: dark) {
+      color-scheme: light only;
+    }
+  }
+}
+
+.etna-media-sticky-wrapper {
+  &:has(audio-player) {
+    position: sticky;
+    top: spacing.space(1);
   }
 }
 
