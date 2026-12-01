@@ -3,6 +3,7 @@ from urllib.parse import urlparse
 
 from flask import current_app, render_template, request
 from markupsafe import escape
+from requests.exceptions import ReadTimeout
 from tna_utilities.api import ApiError, SimpleJsonApiClient
 from tna_utilities.datetime import pretty_age, pretty_date
 from tna_utilities.flask import do_not_cache
@@ -37,7 +38,6 @@ def get_content_group_from_request(request):
 @bp.route("/400/")
 @do_not_cache()
 def bad_request_error():
-
     return render_template(
         "errors/unknown_request.html",
         status_code=400,
@@ -96,7 +96,7 @@ def page_not_found_error(internal_error=False):
                 "sort": "reverse",
             },
         )
-    except ApiError:
+    except (ApiError, ReadTimeout):
         result = None
 
     if not result or "timestamp" not in result:
