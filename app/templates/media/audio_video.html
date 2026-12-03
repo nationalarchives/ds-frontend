@@ -55,6 +55,7 @@
           }) }}
         
         {% elif media_data.media_type == 'video' %}
+      {{ media_data.created_at }}
           {{ video_player({
             'title': media_data.title,
             'media_uuid': media_data.uuid,

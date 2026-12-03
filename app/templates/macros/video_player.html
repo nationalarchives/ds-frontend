@@ -7,6 +7,7 @@
   {%- set transcript = properties.transcript if 'transcript' in properties else '' %}
   {%- set subtitles_file = properties.subtitles_file if 'subtitles_file' in properties else '' %}
   {%- set chapters_file = properties.chapters_file if 'chapters_file' in properties else '' %}
+  {%- set created_at = properties.created_at if 'created_at' in properties else '' %}
   {%- set classes = properties.classes if 'classes' in properties else '' %}
   <div class="{{ classes }}" itemscope itemtype="https://schema.org/VideoObject">
     <video-player role="region" aria-label="{{ title }}">
@@ -25,6 +26,9 @@
     </video-player>
     <meta itemprop="name" content="{{ title }}">
     <meta itemprop="contentUrl" content="{{ media_url }}">
+    {% if created_at %}
+    <meta itemprop="uploadDate" content="{{ created_at }}">
+    {% endif %}
     {% if thumbnail %}
     <meta itemprop="thumbnailUrl" content="{{ thumbnail.jpeg.full_url }}">
     {% endif %}
