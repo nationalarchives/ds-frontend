@@ -7,6 +7,7 @@
   {%- set transcript = properties.transcript if 'transcript' in properties else '' %}
   {%- set subtitles_file = properties.subtitles_file if 'subtitles_file' in properties else '' %}
   {%- set chapters_file = properties.chapters_file if 'chapters_file' in properties else '' %}
+  {%- set created_at = properties.created_at if 'created_at' in properties else '' %}
   {%- set classes = properties.classes if 'classes' in properties else '' %}
   <div class="{{ classes }}" itemscope itemtype="https://schema.org/AudioObject">
     <audio-player role="region" aria-label="{{ title }}">
@@ -21,5 +22,8 @@
     <meta itemprop="contentUrl" content="{{ media_url }}">
     {%- set audio_page_url = url_for('wagtail.audio_video_page', media_type='audio', media_uuid=media_uuid, _external=True, _scheme='https') %}
     <meta itemprop="url" content="{{ audio_page_url }}">
+    {% if created_at %}
+    <meta itemprop="uploadDate" content="{{ created_at }}">
+    {% endif %}
   </div>
 {% endmacro %}
