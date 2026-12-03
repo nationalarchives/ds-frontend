@@ -55,7 +55,6 @@
           }) }}
         
         {% elif media_data.media_type == 'video' %}
-      {{ media_data.created_at }}
           {{ video_player({
             'title': media_data.title,
             'media_uuid': media_data.uuid,
@@ -64,7 +63,8 @@
             'thumbnail': media_data.thumbnail,
             'transcript': media_data.transcript,
             'subtitles_file': media_data.subtitles_file,
-            'chapters_file': media_data.chapters_file
+            'chapters_file': media_data.chapters_file,
+            'created_at': media_data.created_at
           }) }}
         {% else %}
         <p>Unknown format: {{ media_data.media_type }}</p>
