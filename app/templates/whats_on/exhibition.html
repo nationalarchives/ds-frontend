@@ -326,7 +326,7 @@
   {% for video in page_data.video %}
   <section class="tna-section tna-background-accent-light">
     <div class="tna-container tna-container--centred">
-      <div class="tna-column tna-column--width-2-3 tna-column--width-5-6-medium tna-column--full-small tna-column--full-tiny" itemscope itemtype="https://schema.org/VideoObject">
+      <div class="tna-column tna-column--width-2-3 tna-column--width-5-6-medium tna-column--full-small tna-column--full-tiny" itemprop="video">
         <h3 class="tna-heading-m">{{ page_data.video_title }}</h3>
         {% if video.type == 'youtube' %}
         {{ wagtailYouTubeVideo(video.value, video.id) }}
