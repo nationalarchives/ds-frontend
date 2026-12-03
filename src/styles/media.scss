@@ -24,6 +24,8 @@
 
     object-fit: cover;
     object-position: center;
+
+    @include borders.rounded-border;
   }
 
   .tna-aside:has(+ &__transcript) {
