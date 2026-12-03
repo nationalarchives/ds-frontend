@@ -326,13 +326,14 @@
   {% for video in page_data.video %}
   <section class="tna-section tna-background-accent-light">
     <div class="tna-container tna-container--centred">
-      <div class="tna-column tna-column--width-2-3 tna-column--width-5-6-medium tna-column--full-small tna-column--full-tiny">
+      <div class="tna-column tna-column--width-2-3 tna-column--width-5-6-medium tna-column--full-small tna-column--full-tiny" itemscope itemtype="https://schema.org/VideoObject">
         <h3 class="tna-heading-m">{{ page_data.video_title }}</h3>
         {% if video.type == 'youtube' %}
         {{ wagtailYouTubeVideo(video.value, video.id) }}
         {% elif video.type == 'media' %}
         {{ video_player({
           'title': page_data.video_title,
+          'description': page_data.video_description,
           'media_uuid': video.value.media.uuid,
           'media_url': video.value.media.full_url,
           'media_mime_type': video.value.media.mime,
@@ -341,6 +342,8 @@
           'subtitles_file': video.value.media.subtitles_file,
           'chapters_file': video.value.media.chapters_file,
           'created_at': video.value.media.created_at,
+          'duration': video.value.media.duration,
+          'transcript': video.value.media.transcript,
           'classes': 'tna-!--margin-top-s'
         }) }}
         {%- if video.value.media.alternate_version_link %}

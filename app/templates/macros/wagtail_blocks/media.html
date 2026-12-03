@@ -28,6 +28,7 @@
       </div>
       {{ audio_player({
         'title': block_value.title,
+        'description': block_value.media.description,
         'media_uuid': block_value.media.uuid,
         'media_url': block_value.media.full_url,
         'media_mime_type': block_value.media.mime,
@@ -35,6 +36,8 @@
         'subtitles_file': block_value.media.subtitles_file,
         'chapters_file': block_value.media.chapters_file,
         'created_at': block_value.media.created_at,
+        'duration': block_value.media.duration,
+        'transcript': block_value.media.transcript,
         'classes': 'tna-!--margin-top-s'
       }) }}
     </div>
@@ -42,7 +45,7 @@
     <div class="tna-aside tna-aside--tight tna-background-contrast">
       <hgroup class="tna-hgroup-l">
         <p class="tna-hgroup__supertitle">Watch</p>
-        <h{{ itemHeadingLevel }} class="tna-hgroup__title" itemprop="name">
+        <h{{ itemHeadingLevel }} class="tna-hgroup__title">
           {{ block_value.title }}
         </h{{ itemHeadingLevel }}>
       </hgroup>
@@ -53,6 +56,7 @@
       {%- endif %}
       {{ video_player({
         'title': block_value.title,
+        'description': block_value.media.description,
         'media_uuid': block_value.media.uuid,
         'media_url': block_value.media.full_url,
         'media_mime_type': block_value.media.mime,
@@ -61,6 +65,8 @@
         'subtitles_file': block_value.media.subtitles_file,
         'chapters_file': block_value.media.chapters_file,
         'created_at': block_value.media.created_at,
+        'duration': block_value.media.duration,
+        'transcript': block_value.media.transcript,
         'classes': 'tna-!--margin-top-s'
       }) }}
     </div>
@@ -94,7 +100,7 @@
     <div class="tna-background-tint tna-media-block__transcript">
       {{ tnaDetails({
         'title': (block_value.media.type | capitalize) ~ ' transcript for "' ~ block_value.title ~ '"',
-        'body': '<div itemprop="transcript">' ~ (block_value.media.transcript | tna_html) ~ '</div>'
+        'body': (block_value.media.transcript | tna_html)
       }) }}
     </div>
     {%- endif %}
