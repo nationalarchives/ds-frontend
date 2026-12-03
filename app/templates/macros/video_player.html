@@ -1,5 +1,6 @@
 {% macro video_player(properties) %}
   {%- set title = ('Video: ' ~ properties.title) if 'title' in properties else 'Video' %}
+  {%- set description = properties.description if 'description' in properties else '' %}
   {%- set media_uuid = properties.media_uuid if 'media_uuid' in properties else '1' %}
   {%- set media_url = properties.media_url if 'media_url' in properties else '' %}
   {%- set media_mime_type = properties.media_mime_type if 'media_mime_type' in properties else '' %}
@@ -8,8 +9,10 @@
   {%- set subtitles_file = properties.subtitles_file if 'subtitles_file' in properties else '' %}
   {%- set chapters_file = properties.chapters_file if 'chapters_file' in properties else '' %}
   {%- set created_at = properties.created_at if 'created_at' in properties else '' %}
+  {%- set duration = properties.duration if 'duration' in properties else '' %}
+  {%- set transcript = properties.transcript if 'transcript' in properties else '' %}
   {%- set classes = properties.classes if 'classes' in properties else '' %}
-  <div class="{{ classes }}" itemscope itemtype="https://schema.org/VideoObject">
+  <div class="{{ classes }}">
     <video-player role="region" aria-label="{{ title }}">
       <video-neutral-skin>
         <video id="media-{{ media_uuid }}" controls{%- if transcript %} aria-label="Transcript provided below"{%- endif %}{% if thumbnail %} poster="{{ thumbnail.jpeg.full_url }}"{% endif %}>
@@ -28,11 +31,20 @@
     <meta itemprop="contentUrl" content="{{ media_url }}">
     {%- set video_page_url = url_for('wagtail.audio_video_page', media_type='video', media_uuid=media_uuid, _external=True, _scheme='https') %}
     <meta itemprop="url" content="{{ video_page_url }}">
-    {% if thumbnail %}
+    <meta itemprop="encodingFormat" content="{{ media_mime_type }}">
+    {%- if duration %}
+    <meta itemprop="duration" content="{{ duration | seconds_to_iso_8601_duration }}">
+    {%- endif %}
+    {%- if thumbnail %}
     <meta itemprop="thumbnailUrl" content="{{ thumbnail.jpeg.full_url }}">
-    {% endif %}
-    {% if created_at %}
+    {%- endif %}
+    {%- if created_at %}
     <meta itemprop="uploadDate" content="{{ created_at }}">
-    {% endif %}
+    {%- endif %}
+    {%- if transcript %}
+    <div hidden itemprop="transcript">
+      {{ transcript }}
+    </div>
+    {%- endif %}
   </div>
 {% endmacro %}
