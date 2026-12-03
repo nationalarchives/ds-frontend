@@ -43,7 +43,7 @@
     {%- endif %}
     {%- if transcript %}
     <div hidden itemprop="transcript">
-      {{ transcript }}
+      {{ transcript | striptags }}
     </div>
     {%- endif %}
   </div>
