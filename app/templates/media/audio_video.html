@@ -36,7 +36,7 @@
 
   <div class="tna-container">
     <div class="tna-column tna-column--width-2-3 tna-column--full-small tna-column--full-tiny tna-!--margin-top-l">
-      <div class="etna-media-sticky-wrapper"{% if media_data.media_type == 'audio' %} itemprop="audio" itemscope itemtype="https://schema.org/AudioObject"{% elif media_data.media_type == 'video' %} itemprop="video" itemscope itemtype="https://schema.org/VideoObject"{% endif %}>
+      <div class="etna-media-sticky-wrapper"{% if media_data.media_type == 'audio' %} itemprop="audio"{% elif media_data.media_type == 'video' %} itemprop="video"{% endif %}>
         {% if media_data.media_type == 'audio' %}
           {{ audio_player({
             'title': media_data.title,

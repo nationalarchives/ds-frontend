@@ -3,9 +3,9 @@
 {%- from 'macros/video_player.html' import video_player -%}
 
 {% macro wagtailMedia(block_value, id, itemHeadingLevel) %}
-  <div class="tna-media-block"{% if block_value.media.type == 'audio' %} itemprop="audio" itemscope itemtype="https://schema.org/AudioObject"{% elif block_value.media.type == 'video' %} itemprop="video" itemscope itemtype="https://schema.org/VideoObject"{% endif %}>
+  <div class="tna-media-block">
     {%- if block_value.media.type == 'audio' %}
-    <div class="tna-aside tna-aside--tight tna-background-contrast">
+    <div class="tna-aside tna-aside--tight tna-background-contrast" itemprop="audio">
       <div class="tna-container tna-container--nested">
         <div class="tna-column tna-column--flex-1">
           <hgroup class="tna-hgroup-l">
@@ -42,7 +42,7 @@
       }) }}
     </div>
     {%- elif block_value.media.type == 'video' %}
-    <div class="tna-aside tna-aside--tight tna-background-contrast">
+    <div class="tna-aside tna-aside--tight tna-background-contrast" itemprop="video">
       <hgroup class="tna-hgroup-l">
         <p class="tna-hgroup__supertitle">Watch</p>
         <h{{ itemHeadingLevel }} class="tna-hgroup__title">
@@ -116,10 +116,5 @@
       <small>See the <a href="{{ block_value.media.alternate_version_link }}">{{ alt_version_text }}</a>.</small>
     </p>
     {%- endif %}
-
-    <meta itemprop="contentUrl" content="{{ block_value.media.full_url }}">
-    {%- set media_page_url = url_for('wagtail.audio_video_page', media_type=block_value.media.type, media_uuid=block_value.media.uuid, _external=True, _scheme='https') %}
-    <meta itemprop="url" content="{{ media_page_url }}">
-    <meta itemprop="encodingFormat" content="{{ block_value.media.mime }}">
   </div>
 {% endmacro %}

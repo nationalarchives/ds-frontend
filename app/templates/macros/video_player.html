@@ -12,7 +12,7 @@
   {%- set duration = properties.duration if 'duration' in properties else '' %}
   {%- set transcript = properties.transcript if 'transcript' in properties else '' %}
   {%- set classes = properties.classes if 'classes' in properties else '' %}
-  <div class="{{ classes }}">
+  <div class="{{ classes }}" itemscope itemtype="https://schema.org/VideoObject">
     <video-player role="region" aria-label="{{ title }}">
       <video-neutral-skin>
         <video id="media-{{ media_uuid }}" controls{%- if transcript %} aria-label="Transcript provided below"{%- endif %}{% if thumbnail %} poster="{{ thumbnail.jpeg.full_url }}"{% endif %}>
