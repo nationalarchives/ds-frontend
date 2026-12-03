@@ -25,6 +25,9 @@
     </video-player>
     <meta itemprop="name" content="{{ title }}">
     <meta itemprop="contentUrl" content="{{ media_url }}">
+    {% if thumbnail %}
+    <meta itemprop="thumbnailUrl" content="{{ thumbnail.jpeg.full_url }}">
+    {% endif %}
     {%- set video_page_url = url_for('wagtail.audio_video_page', media_type='video', media_uuid=media_uuid, _external=True, _scheme='https') %}
     <meta itemprop="url" content="{{ video_page_url }}">
   </div>
