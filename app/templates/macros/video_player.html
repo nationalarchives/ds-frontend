@@ -1,5 +1,5 @@
 {% macro video_player(properties) %}
-  {%- set title = ('Video: ' ~ properties.title) if 'title' in properties else 'Video' %}
+  {%- set title = properties.title if 'title' in properties else '' %}
   {%- set description = properties.description if 'description' in properties else '' %}
   {%- set media_uuid = properties.media_uuid if 'media_uuid' in properties else '1' %}
   {%- set media_url = properties.media_url if 'media_url' in properties else '' %}
@@ -13,7 +13,7 @@
   {%- set transcript = properties.transcript if 'transcript' in properties else '' %}
   {%- set classes = properties.classes if 'classes' in properties else '' %}
   <div class="{{ classes }}" itemscope itemtype="https://schema.org/VideoObject">
-    <video-player role="region" aria-label="{{ title }}">
+    <video-player role="region" aria-label="{{ ('Video: ' ~ title) if title else 'Video' }}">
       <video-neutral-skin>
         <video id="media-{{ media_uuid }}" controls{%- if transcript %} aria-label="Transcript provided below"{%- endif %}{% if thumbnail %} poster="{{ thumbnail.jpeg.full_url }}"{% endif %}>
           <source src="{{ media_url }}" type="{{ media_mime_type }}">
@@ -27,7 +27,7 @@
         </video>
       </video-neutral-skin>
     </video-player>
-    <meta itemprop="name" content="{{ title }}">
+    <meta itemprop="name" content="{{ title or 'Video' }}">
     <meta itemprop="contentUrl" content="{{ media_url }}">
     {%- set video_page_url = url_for('wagtail.audio_video_page', media_type='video', media_uuid=media_uuid, _external=True, _scheme='https') %}
     <meta itemprop="url" content="{{ video_page_url }}">
