@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {%- set themeAccent = 'black' if page_data.mourning_notice else 'green' -%}
-{%- set pageTitle = page_data.short_title or page_data.title -%}
+{%- set pageTitle = pageTitle or page_data.title -%}
 
 {% block content %}
 <div class="tna-section">

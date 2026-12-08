@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 
 {%- from 'macros/global_alert_banners.html' import global_alert_banners -%}
+{%- from 'macros/audio_player.html' import audio_player -%}
+{%- from 'macros/video_player.html' import video_player -%}
 
 {%- set pageTitle = media_data.title -%}
 {%- set video_page_url = url_for('wagtail.audio_video_page', media_type=media_data.media_type, media_uuid=media_data.uuid, _external=True, _scheme='https') %}
@@ -17,21 +19,15 @@
 
 {% block content %}
 {{ global_alert_banners(global_alert.global_alert, global_alert.mourning_notice, 'm') }}
-<div itemscope itemtype="{{ 'https://schema.org/AudioObject' if media_data.media_type == 'audio' else 'https://schema.org/VideoObject' }}">
+<div>
   <div class="tna-container">
-    <meta itemprop="uploadDate" content="{{ media_data.created_at }}">
-    <meta itemprop="contentUrl" content="{{ media_data.url }}">
-    <meta itemprop="url" content="{{ video_page_url }}">
-    {% if media_data.thumbnail %}
-    {# <meta itemprop="thumbnailUrl" content="{{ media_data.thumbnail.jpeg.url }}"> #}
-    {% endif %}
     <div class="tna-column tna-column--width-2-3 tna-colum--width-5-6-medium tna-column--full-small tna-column--full-tiny tna-!--margin-top-l">
       <hgroup class="tna-hgroup-xl">
         <p class="tna-hgroup__supertitle">{{ media_data.media_type | capitalize }}</p>
-        <h1 class="tna-hgroup__title" itemprop="name">{{ media_data.title }}</h1>
+        <h1 class="tna-hgroup__title">{{ media_data.title }}</h1>
       </hgroup>
       {% if media_data.description %}
-      <div class="tna-large-paragraph" itemprop="description">
+      <div class="tna-large-paragraph">
         {{ media_data.description | tna_html | safe }}
       </div>
       {% endif %}
@@ -40,23 +36,37 @@
 
   <div class="tna-container">
     <div class="tna-column tna-column--width-2-3 tna-column--full-small tna-column--full-tiny tna-!--margin-top-l">
-      <div class="etna-media-sticky-wrapper">
+      <div class="etna-media-sticky-wrapper"{% if media_data.media_type == 'audio' %} itemprop="audio"{% elif media_data.media_type == 'video' %} itemprop="video"{% endif %}>
         {% if media_data.media_type == 'audio' %}
-        <audio id="audiovideo" class="etna-audio video-js" controls{%- if media_data.transcript %} aria-label="Transcript provided below"{%- endif %}>
-          <source src="{{ media_data.url }}" type="{{ media_data.mime }}">
-          <p>Your browser doesn't support HTML5 audio. <a href="{{ media_data.url }}">Download the audio file</a>.</p>
-        </audio>
+          {{ audio_player({
+            'title': media_data.title,
+            'description': media_data.description,
+            'media_uuid': media_data.uuid,
+            'media_url': media_data.full_url,
+            'media_mime_type': media_data.mime,
+            'transcript': media_data.transcript,
+            'subtitles_file': media_data.subtitles_file,
+            'chapters_file': media_data.chapters_file,
+            'created_at': media_data.created_at,
+            'duration': media_data.duration,
+            'transcript': media_data.transcript
+          }) }}
+        
         {% elif media_data.media_type == 'video' %}
-        <video id="audiovideo" class="etna-video etna-video--selfhosted video-js" controls{%- if media_data.transcript %} aria-label="Transcript provided below"{%- endif %}>
-          <source src="{{ media_data.url }}" type="{{ media_data.mime }}" itemprop="contentUrl">
-          {% if media_data.subtitles_file %}
-          <track kind="captions" src="{{ media_data.subtitles_file }}" srclang="en" label="English" default>
-          {% endif %}
-          {% if media_data.chapters_file %}
-          <track kind="chapters" src="{{ media_data.chapters_file }}" srclang="en">
-          {% endif %}
-          <p>Your browser doesn't support HTML5 video. <a href="{{ media_data.url }}">Download the video file</a>.</p>
-        </video>
+          {{ video_player({
+            'title': media_data.title,
+            'description': media_data.description,
+            'media_uuid': media_data.uuid,
+            'media_url': media_data.full_url,
+            'media_mime_type': media_data.mime,
+            'thumbnail': media_data.thumbnail,
+            'transcript': media_data.transcript,
+            'subtitles_file': media_data.subtitles_file,
+            'chapters_file': media_data.chapters_file,
+            'created_at': media_data.created_at,
+            'duration': media_data.duration,
+            'transcript': media_data.transcript
+          }) }}
         {% else %}
         <p>Unknown format: {{ media_data.media_type }}</p>
         {% endif %}
@@ -66,7 +76,7 @@
           <dl class="tna-dl tna-!--margin-top-s">
             <dt>File type</dt>
             <dd>
-              <code itemprop="encodingFormat">{{ media_data.mime }}</code>
+              <code>{{ media_data.mime }}</code>
             </dd>
             {%- if media_data.file_size %}
             <dt>File size</dt>
@@ -80,7 +90,6 @@
             <dt>Date published</dt>
             <dd>
               <time datetime="{{ media_data.created_at }}">{{ media_data.created_at | pretty_date }}</time>
-              <meta itemprop="uploadDate" content="{{ media_data.created_at }}">
             </dd>
             {%- endif %}
           </dl>
@@ -92,7 +101,7 @@
       {% if media_data.transcript %}
       <div class="tna-aside tna-aside--tight tna-background-tint">
         <h2 class="tna-heading-l">Transcript</h2>
-        <div class="tna-!--margin-top-s" itemprop="transcript">
+        <div class="tna-!--margin-top-s">
           {{ media_data.transcript | tna_html | safe }}
         </div>
       </div>

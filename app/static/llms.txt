@@ -1,0 +1,56 @@
+# The National Archives
+
+> The National Archives is the official archive and publisher for the UK Government, and for England and Wales. It is the guardian of over 1,000 years of national documents. The website provides access to research guidance, collection stories, visitor information, education resources, and professional guidance.
+
+Base URL: https://www.nationalarchives.gov.uk/
+
+## About
+
+- [About us](/about-us/index.md): Learn about The National Archives and its work.
+
+## Research and records
+
+- [Help with your research](https://www.nationalarchives.gov.uk/help-with-your-research/): Start researching, find records, and get help using the catalogue.
+- [Discovery catalogue](https://discovery.nationalarchives.gov.uk/): Search The National Archives' collection catalogue.
+- [Research guides](https://www.nationalarchives.gov.uk/help-with-your-research/research-guides-keywords/): Browse subject guides to records and collections.
+- [Discovery help](https://www.nationalarchives.gov.uk/help-with-your-research/discovery-help/): Guidance on searching and using Discovery.
+
+## Visiting
+
+Information on visiting The National Archives. Whether you are doing research, experiencing an exhibition or event, exploring your family history, or just needing a coffee, you can visit our home in Kew, London, for free. Children are welcome.
+
+- [Plan your visit](/visit/index.md): Information about visiting The National Archives in Kew.
+- [Book to view original documents](/visit/researching-here/booking-a-visit-to-view-documents/index.md): Find out how to book a reading-room visit.
+- [What's on](/whats-on/index.md): Exhibitions, events and family activities for all – online and at Kew.
+- [Talks and tours](/whats-on/talks-and-tours/index.md): Exciting talks and tours, in person and online.
+- [Exhibitions and displays](/whats-on/exhibitions/index.md): Often-changing exhibitions and displays at Kew.
+
+## Explore the collection
+
+Discover the stories behind the records. Read articles about the incredible people whose lives can be traced in the archive, or go deep into new perspectives on historical events. Browse themed picture galleries ranging from world famous documents to hidden gems.
+
+- [Explore the collection](/explore-the-collection/index.md): Discover stories and highlights from the records.
+- [Explore by topic](/explore-the-collection/explore-by-topic/index.md): Browse collection highlights by subject.
+- [Explore by time period](/explore-the-collection/explore-by-time-period/index.md): Browse collection highlights by historical period.
+- [Stories from the collection](/explore-the-collection/stories/index.md): Read articles about people, events, and records.
+- [The Collection Blog](/explore-the-collection/the-collection-blog/index.md): Read about the collection, archival work, and research.
+- [On the Record podcast](/explore-the-collection/on-the-record-podcast/index.md): Hear stories uncovered in the records.
+
+## Education sessions and resources
+
+We believe that school students should be given the same access to original documents as professional historians. Explore teaching resources developed with our records experts and discover our programme of education sessions and workshops held online, at The National Archives and around the country.
+
+- [Education](/education/index.md): Teaching resources and education programmes.
+- [Teaching resources](/education/teaching-resources/index.md): Classroom resources based on original records.
+- [Education sessions](/education/education-sessions/index.md): Online and in-person sessions for schools.
+
+## Professional guidance
+
+We are expert advisers in information and records management, the archive sector and collections care. We also provide a number of commercial services.
+
+- [Information management](https://www.nationalarchives.gov.uk/information-management/): Guidance for managing information and records.
+- [Manage your information](https://www.nationalarchives.gov.uk/information-management/manage-information/): Advice and guidance on information and records management.
+- [Re-using public sector information](https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/): Information about re-use, licensing, and copyright.
+- [Professional guidance and services](/professional-guidance-and-services/index.md): Advice on information management, archives, and collections care.
+- [Archive sector](/professional-guidance-and-services/archive-sector/index.md): Guidance and services for the archive sector.
+- [Research and academic collaboration](/professional-guidance-and-services/our-research-and-academic-collaboration/index.md): Information about research collaboration.

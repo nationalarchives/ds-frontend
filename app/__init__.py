@@ -18,7 +18,6 @@ from tna_utilities.datetime import (
 from tna_utilities.number import pretty_file_size
 from tna_utilities.string import slugify, unslugify
 from tna_utilities.url import QueryStringTransformer
-from werkzeug.middleware.proxy_fix import ProxyFix
 
 from app.lib.context_processor import (
     cookie_preference,
@@ -54,10 +53,12 @@ from app.lib.template_filters import (
 
 
 def create_app(config_class):
-    app = Flask(__name__, static_url_path="/static")
+    app = Flask(__name__)
     app.config.from_object(config_class)
-    proxy_depth = app.config["PROXY_DEPTH"]
-    if proxy_depth:
+
+    if proxy_depth := app.config["PROXY_DEPTH"]:
+        from werkzeug.middleware.proxy_fix import ProxyFix
+
         app.wsgi_app = ProxyFix(
             app.wsgi_app,
             x_for=proxy_depth,
@@ -97,6 +98,7 @@ def create_app(config_class):
         app,
         content_security_policy=app.config["CONTENT_SECURITY_POLICY"],
         allow_google_content_security_policy=True,
+        allow_typekit_content_security_policy=True,
         force_https=app.config["FORCE_HTTPS"],
     )
 
@@ -173,6 +175,7 @@ def create_app(config_class):
                 "CONTAINER_IMAGE": app.config["CONTAINER_IMAGE"],
                 "BUILD_VERSION": app.config["BUILD_VERSION"],
                 "TNA_FRONTEND_VERSION": app.config["TNA_FRONTEND_VERSION"],
+                "TNA_FRONTEND_JINJA_VERSION": app.config["TNA_FRONTEND_JINJA_VERSION"],
                 "COOKIE_DOMAIN": app.config["COOKIE_DOMAIN"],
                 "COOKIE_PREFERENCES_URL": app.config["COOKIE_PREFERENCES_URL"],
                 "COOKIE_PREFERENCES_SET_KEY": app.config["COOKIE_PREFERENCES_SET_KEY"],

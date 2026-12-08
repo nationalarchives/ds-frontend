@@ -23,17 +23,19 @@
         <div class="tna-large-paragraph">{{ page_data.intro | tna_html | safe }}</div>
       </div>
       <div class="tna-column tna-column--full tna-!--margin-top-m">
-        <div class="tna-button-group" data-tna-analytics-section="{{ page_data.title }}">
+        <ul class="tna-button-group" data-tna-analytics-section="{{ page_data.title }}">
           {%- for child in groups.dates['items'] %}
-          {{ tnaButton({
-            'text': child.title,
-            'href': child.url,
-            'attributes': {
-              'data-tna-analytics-event': 'select_feature'
-            }
-          }) }}
+          <li>
+            {{ tnaButton({
+              'text': child.title,
+              'href': child.url,
+              'attributes': {
+                'data-tna-analytics-event': 'select_feature'
+              }
+            }) }}
+          </li>
           {%- endfor %}
-        </div>
+        </ul>
       </div>
     </div>
   </div>

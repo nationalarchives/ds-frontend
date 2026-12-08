@@ -25,7 +25,7 @@ This contains reusable functionality that can be used throughout the site. Notab
 
 ### `app/main`
 
-The main routs for the site, including the healthcheck endpoint and static paths for `robots.txt` and `service-worker.min.js`.
+The main routs for the site, including the healthcheck endpoint and static paths for `robots.txt` and `llms.txt`.
 
 ### `app/sitemaps`
 
@@ -133,7 +133,7 @@ The version of NodeJS that the container will use to build assets. Try to use th
 
 ## `config.py`
 
-A file containing configuration for `Production`, `Staging`, `Develop` and `Test`.
+A file containing configuration for `Production`, `Develop` and `Test`.
 
 Define default values in `Base` and overwrite them only in the configurations that need it.
 

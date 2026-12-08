@@ -32,6 +32,12 @@ abbr {
   }
 }
 
+.tna-button-group {
+  @at-root ul#{&} {
+    list-style: none;
+  }
+}
+
 .etna-cta {
   @include spacing.space-above;
 

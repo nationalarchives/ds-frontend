@@ -1,5 +1,6 @@
 import json
 import os
+import tomllib
 from typing import ClassVar
 
 from flask import current_app
@@ -36,8 +37,24 @@ class Production(Features):
             )
     except Exception:
         current_app.logger.exception("Error reading the version of TNA Frontend")
+    TNA_FRONTEND_JINJA_VERSION = ""
+    try:
+        poetry_lock_toml_path = os.path.join(
+            os.path.realpath(os.path.dirname(__file__)),
+            "poetry.lock",
+        )
+        with open(poetry_lock_toml_path, "rb") as poetry_lock_toml:
+            data = tomllib.load(poetry_lock_toml)
+            for package in data.get("package", []):
+                if package.get("name") == "tna-frontend-jinja":
+                    TNA_FRONTEND_JINJA_VERSION = package.get("version", "")
+                    break
+    except Exception:
+        current_app.logger.exception("Error reading the version of TNA Frontend Jinja")
 
-    SECRET_KEY: str = os.environ.get("SECRET_KEY", "")
+    SECRET_KEY: str = os.environ.get("SECRET_KEY")
+    if not SECRET_KEY:
+        raise ValueError("SECRET_KEY environment variable is not set")
 
     DEBUG: bool = False
 
@@ -63,6 +80,9 @@ class Production(Features):
     if CSP_REPORT_URI and BUILD_VERSION:
         CSP_REPORT_URI += f"&sentry_release={BUILD_VERSION}" if BUILD_VERSION else ""
     CONTENT_SECURITY_POLICY: ClassVar[dict] = {
+        "default-src": os.environ.get("CSP_DEFAULT_SRC", "").split(",") or "'none'",
+        "base-uri": os.environ.get("CSP_BASE_URI", "").split(",") or "'none'",
+        "form-action": os.environ.get("CSP_FORM_ACTION", "").split(",") or "'self'",
         "connect-src": os.environ.get("CSP_CONNECT_SRC", "").split(","),
         "font-src": os.environ.get("CSP_FONT_SRC", "").split(","),
         "frame-ancestors": os.environ.get("CSP_FRAME_ANCESTORS", "").split(","),
@@ -144,16 +164,10 @@ class Production(Features):
     )
 
 
-class Staging(Production):
-    DEBUG: bool = strtobool(os.getenv("DEBUG", "False"))
-
-    SENTRY_SAMPLE_RATE = float(os.getenv("SENTRY_SAMPLE_RATE", "1"))
-
-
 class Develop(Production):
-    DEBUG: bool = strtobool(os.getenv("DEBUG", "False"))
+    DEBUG: bool = strtobool(os.getenv("DEBUG", "True"))
     EXPLAIN_TEMPLATE_LOADING: bool = strtobool(
-        os.getenv("EXPLAIN_TEMPLATE_LOADING", "False")
+        os.getenv("EXPLAIN_TEMPLATE_LOADING", "True")
     )
 
     SENTRY_SAMPLE_RATE = float(os.getenv("SENTRY_SAMPLE_RATE", "0"))
