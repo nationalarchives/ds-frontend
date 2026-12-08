@@ -78,16 +78,20 @@
             <dd>
               <code>{{ media_data.mime }}</code>
             </dd>
-            {% if media_data.duration %}
+            {%- if media_data.file_size %}
+            <dt>File size</dt>
+            <dd>{{ media_data.file_size | pretty_file_size }}</dd>
+            {%- endif %}
+            {%- if media_data.duration %}
             <dt>Duration</dt>
-            <dd>{{ media_data.duration | seconds_to_duration }}</dd>
-            {% endif %}
-            {% if media_data.created_at %}
+            <dd>{{ media_data.duration | seconds_to_duration }}<meta itemprop="duration" content="{{ media_data.duration | seconds_to_iso_8601_duration }}"></dd>
+            {%- endif %}
+            {%- if media_data.created_at %}
             <dt>Date published</dt>
             <dd>
               <time datetime="{{ media_data.created_at }}">{{ media_data.created_at | pretty_date }}</time>
             </dd>
-            {% endif %}
+            {%- endif %}
           </dl>
         </div>
       </div>

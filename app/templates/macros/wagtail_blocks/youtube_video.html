@@ -4,7 +4,7 @@
   <div class="tna-media-block" lang="en">
     <a href="https://www.youtube.com/watch?v={{ block_value.video_id }}" id="{{ id }}" data-title="{{ block_value.title }}" class="tna-media-block__youtube" rel="noreferrer nofollow noopener">
       {% if block_value.preview_image %}
-      <img src="{{ block_value.preview_image.jpeg.full_url }}" width="{{ block_value.preview_image.jpeg.width }}" height="{{ block_value.preview_image.jpeg.height }}" class="tna-media-block__youtube-image" alt="">
+      <img src="{{ block_value.preview_image.jpeg.url }}" width="{{ block_value.preview_image.jpeg.width }}" height="{{ block_value.preview_image.jpeg.height }}" class="tna-media-block__youtube-image" alt="">
       {% endif %}
       <span class="tna-media-block__youtube-label">
         Watch <strong>{{ block_value.title }}</strong> on YouTube
