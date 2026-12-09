@@ -6,6 +6,10 @@ import { compileAsync } from "sass";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const staticDir = path.resolve(root, "app/static");
+const staticAssets = path.resolve(
+  root,
+  "src/static",
+);
 const tnaAssets = path.resolve(
   root,
   "node_modules/@nationalarchives/frontend/nationalarchives/assets",
@@ -43,27 +47,31 @@ function copyTnaAssets() {
     closeBundle() {
       copyDirectory(
         path.join(tnaAssets, "fonts"),
-        path.join(staticDir, "assets/fonts"),
+        path.join(staticDir, "fonts"),
       );
       copyDirectory(
         path.join(tnaAssets, "images"),
-        path.join(staticDir, "assets/images"),
+        path.join(staticDir, "images"),
       );
       copyDirectory(
         path.join(fontawesomeAssets, "svgs/solid"),
-        path.join(staticDir, "assets/icons/solid"),
+        path.join(staticDir, "icons/solid"),
       );
       copyDirectory(
         path.join(fontawesomeAssets, "svgs-full/solid"),
-        path.join(staticDir, "assets/icons/solid-fw"),
+        path.join(staticDir, "icons/solid-fw"),
       );
       copyDirectory(
         path.join(fontawesomeAssets, "svgs/brands"),
-        path.join(staticDir, "assets/icons/brands"),
+        path.join(staticDir, "icons/brands"),
       );
       copyDirectory(
         path.join(fontawesomeAssets, "svgs-full/brands"),
-        path.join(staticDir, "assets/icons/brands-fw"),
+        path.join(staticDir, "icons/brands-fw"),
+      );
+      copyDirectory(
+        staticAssets,
+        staticDir,
       );
     },
   };
@@ -147,7 +155,7 @@ export default defineConfig({
       output: {
         format: "es",
         entryFileNames: "[name].min.js",
-        chunkFileNames: "[name].min.js",
+        chunkFileNames: "chunks/[name].[hash].min.js",
         assetFileNames: "[name][extname]",
       },
     },

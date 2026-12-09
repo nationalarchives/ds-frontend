@@ -25,10 +25,10 @@
 {%- endif -%}
 
 {% block headIcons %}
-    <link rel="icon" sizes="48x48" href="{{ url_for('static', filename='assets/images/favicon.ico') }}">
-    <link rel="icon" sizes="any" href="{{ url_for('static', filename='assets/images/favicon.svg') }}" type="image/svg+xml">
-    <link rel="mask-icon" href="{{ url_for('static', filename='assets/images/mask-icon.svg') }}" color="{{ themeColor | default('#010101') }}">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='assets/images/icon-180x180.png') }}">
+    <link rel="icon" sizes="48x48" href="{{ url_for('static', filename='images/favicon.ico') }}">
+    <link rel="icon" sizes="any" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml">
+    <link rel="mask-icon" href="{{ url_for('static', filename='images/mask-icon.svg') }}" color="{{ themeColor | default('#010101') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='images/icon-180x180.png') }}">
     
     <script type="application/ld+json">{
       "@context" : "https://schema.org",
