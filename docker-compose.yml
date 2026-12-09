@@ -3,16 +3,16 @@ services:
     build:
       context: .
       args:
-        IMAGE: ghcr.io/nationalarchives/tna-python-dev
-        IMAGE_TAG: preview
+        IMAGE: tna-python-dev
+        IMAGE_TAG: local
     environment:
       - ENVIRONMENT_NAME=localhost
       - CONFIG=config.Develop
       - PROXY_DEPTH=1
+      - APPLICATION_PROTOCOL=http
       - CONTAINER_IMAGE=local
       - BUILD_VERSION=local
       - DEBUG=true
-      # - EXPLAIN_TEMPLATE_LOADING=true
       - SECRET_KEY=abc123
       - NPM_DEVELOP_COMMAND=dev
       - WAGTAIL_API_URL=http://host.docker.internal:8000/api/v2
@@ -26,7 +26,6 @@ services:
       - CSP_WORKER_SRC=blob:,localhost:65497
       - CSP_FRAME_SRC=*.youtube-nocookie.com,https://www.openstreetmap.org
       - CSP_FRAME_ANCESTORS=localhost:8000
-      # - FEATURE_PHASE_BANNER=False
       - GA4_ID=GTM-KX8ZWVZG
       - OG_CONTENT_BASE_URL=https://host.docker.internal
     ports:

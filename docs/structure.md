@@ -41,9 +41,9 @@ The templates for these routes can be found in `app/templates/sitemaps`.
 
 ### `app/static`
 
-This is largely ignored by version control as most of the static assets are compiled or copied in as part of the [`tna-build`](https://github.com/nationalarchives/docker/tree/main/docker/tna-python#tna-build) process in the `Dockerfile`.
+This directory is generated during the asset build and is ignored by version control. JavaScript and CSS are built here by Vite, and static files and assets from dependencies are copied here as part of the build.
 
-Any static images that are needed for this site can be placed in `app/static/images` (which is not ignored by version control) and included in the HTML using the `url_for` function:
+Put site-owned static files in `src/static`, not `app/static`. They are copied into `app/static` and can be included in templates using `url_for`:
 
 ```
 <img
@@ -55,6 +55,8 @@ Any static images that are needed for this site can be placed in `app/static/ima
 ```
 
 Avoid adding large images and binary files to this repository. Try to use SVGs where possible
+
+Run `npm run compile` to build the assets once, or `npm run dev` to rebuild them when source files change.
 
 ### `app/templates`
 
@@ -84,26 +86,24 @@ The source files for CSS and JavaScript.
 
 ### `src/scripts`
 
-The JavaScript files to be compiled at build time.
+The JavaScript entry files to be compiled at build time. Entries are configured in `vite.config.js`; Vite writes ES modules to `app/static` and shared chunks to `app/static/chunks`.
 
-Each file requiring compilation needs to be included in `webpack.config.js`.
-
-JavaScript files get compiled to `app/static` and can be used in the templates with:
+Include compiled entry files in templates as modules:
 
 ```html
 {% block bodyEnd %} {{ super() }}
 <script
+  type="module"
   src="{{ url_for('static', filename='my-js-file.min.js', v=app_config.BUILD_VERSION) }}"
-  defer
 ></script>
 {% endblock %}
 ```
 
 ### `src/styles`
 
-The SCSS files to be compiled to CSS at build time.
+The SCSS files to be compiled to CSS at build time by Vite and Sass.
 
-All SCSS files in this directory will be compiled to `app/static`. To exclude files from being compiled (such as modules for includes), prefix the files with an underscore (e.g. `src/styles/main/_generics.scss`).
+Top-level `.scss` files in this directory are compiled to `app/static`. To exclude files from being compiled as separate stylesheets (such as modules for includes), prefix them with an underscore (e.g. `src/styles/main/_generics.scss`).
 
 These CSS files can be used in your templates with:
 

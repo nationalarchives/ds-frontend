@@ -20,7 +20,7 @@
     </description>
     {% endif %}
     <image>
-      <url>{{ url_for('static', filename='assets/images/icon-256x256.png', _external=True, _scheme='https') }}</url>
+      <url>{{ url_for('static', filename='images/icon-256x256.png', _external=True, _scheme='https') }}</url>
       <title>
         <![CDATA[ The National Archives - {{ blog_data.title }} ]]>
       </title>

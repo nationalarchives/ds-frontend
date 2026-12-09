@@ -10,6 +10,18 @@ Set the `pageTitle` variable to change the content of the `<title>` element.
 
 Ensure the page has a description and all the relevant elements to help with SEO.
 
+### Icons
+
+The `icon`, `icon_fw`, `icon_brand`, and `icon_brand_fw` Jinja globals render Font Awesome SVG icons. Pass the icon name and, optionally, CSS classes. For example:
+
+```
+{{ icon('calendar') | safe }}
+{{ icon_fw('location-dot', 'my-icon') | safe }}
+{{ icon_brand('github') | safe }}
+```
+
+The icons are copied into the generated static directory during the asset build.
+
 ## Templates for Wagtail pages
 
 By default, we inject `page_data` into the Wagtail page templates. It includes everything that comes out of the `/pages/` API endpoint from Wagtail.

@@ -12,6 +12,9 @@ Few dependencies have been used in order to keep the site more performant and se
 
 ## npm
 
+- `@nationalarchives/frontend` - the TNA Design System frontend components and assets
 - `@sentry/browser` - allows errors in the frontend to be sent to the Sentry dashboard
-- `video.js` - a video player to enhance plain `<video>` elements
-- `videojs-youtube` - a plugin for video.js which allows a custom player for YouTube videos
+- `@videojs/html` - a video player to enhance plain `<video>` elements
+- `prismjs` - syntax highlighting for code blocks
+
+Vite and Sass are development dependencies used to bundle JavaScript, compile SCSS, and copy static assets. Run `npm run compile` to build assets or `npm run dev` to rebuild them as source files change.
