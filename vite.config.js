@@ -6,10 +6,7 @@ import { compileAsync } from "sass";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const staticDir = path.resolve(root, "app/static");
-const staticAssets = path.resolve(
-  root,
-  "src/static",
-);
+const staticAssets = path.resolve(root, "src/static");
 const tnaAssets = path.resolve(
   root,
   "node_modules/@nationalarchives/frontend/nationalarchives/assets",
@@ -69,10 +66,7 @@ function copyTnaAssets() {
         path.join(fontawesomeAssets, "svgs-full/brands"),
         path.join(staticDir, "icons/brands-fw"),
       );
-      copyDirectory(
-        staticAssets,
-        staticDir,
-      );
+      copyDirectory(staticAssets, staticDir);
     },
   };
 }
