@@ -51,13 +51,6 @@
     </div>
   </section>
   <section class="etna-record-gallery">
-    <div class="tna-container tna-visually-hidden">
-      <div class="tna-column tna-column--full etna-record-gallery__header">
-        <h2 class="tna-heading-l">
-          Images
-        </h2>
-      </div>
-    </div>
     <div class="etna-record-gallery__items">
       {%- for item in page_data.gallery_items %}
       {% set picture_information = [] %}
@@ -77,7 +70,7 @@
       {%- endif %}
       <div class="etna-record-gallery__item tna-container">
         <div class="tna-column tna-column--full etna-record-gallery__header">
-          <h3 class="etna-record-gallery__item-index tna-heading-s">Image {{ loop.index }} of {{ page_data.gallery_items | length }}</h3>
+          <h2 class="etna-record-gallery__item-index tna-heading-s">Image {{ loop.index }}</h2>
         </div>
         <figure class="etna-record-gallery__item-figure tna-column {{ 'tna-column--width-2-3' if picture_information | length else 'tna-column--full' }} tna-column--full-medium tna-column--full-small tna-column--full-tiny">
           <img src="{{ item.image.webp.full_url }}" class="etna-record-gallery__item-image" alt="{{ item.image.description }}" width="{{ item.image.webp.width }}" height="{{ item.image.webp.height }}">
@@ -94,7 +87,7 @@
               'items': picture_information
             }) }}
           {%- else %}
-          <h4 class="tna-heading-m">{{ picture_information[0].title }}</h4>
+          <h3 class="tna-heading-m">{{ picture_information[0].title }}</h3>
           {{ picture_information[0].body | tna_html | safe }}
           {%- endif %}
         </div>
@@ -119,17 +112,15 @@
         </dl>
         {{ page_data.about | tna_html | safe }}
         {%- if page_data.record %}
-        <div class="tna-button-group tna-button-group--full">
+        <div class="tna-button-group">
           {{ tnaButton({
             'text': 'View record details',
-            'href': 'https://discovery.nationalarchives.gov.uk/details/r/' ~ page_data.record.iaid,
-            'accent': True
+            'href': 'https://discovery.nationalarchives.gov.uk/details/r/' ~ page_data.record.iaid
           }) }}
           {%- if page_data.image_library_link %}
           {{ tnaButton({
             'text': 'Use this image',
             'href': page_data.image_library_link,
-            'accent': True,
             'attributes': {
               'rel': 'noreferrer nofollow noopener'
             }
@@ -139,7 +130,6 @@
           {{ tnaButton({
             'text': 'Buy an art print',
             'href': page_data.print_on_demand_link,
-            'accent': True,
             'attributes': {
               'rel': 'noreferrer nofollow noopener'
             }
@@ -232,8 +222,3 @@
 {{ feedback() }}
 {{ back_to_top() }}
 {% endblock content %}
-
-{% block bodyEnd %}
-{{ super() }}
-    <script type="module" src="{{ url_for('static', filename='record-article.min.js', v=app_config.BUILD_VERSION) }}"></script>
-{% endblock bodyEnd %}

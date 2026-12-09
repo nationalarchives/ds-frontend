@@ -56,11 +56,10 @@ from app.lib.template_filters import (
 
 
 def create_app(config_class):
-    app = Flask(__name__, static_url_path="/static")
+    app = Flask(__name__)
     app.config.from_object(config_class)
 
-    proxy_depth = app.config["PROXY_DEPTH"]
-    if proxy_depth:
+    if proxy_depth := app.config["PROXY_DEPTH"]:
         from werkzeug.middleware.proxy_fix import ProxyFix
 
         app.wsgi_app = ProxyFix(
@@ -186,6 +185,7 @@ def create_app(config_class):
                 "CONTAINER_IMAGE": app.config["CONTAINER_IMAGE"],
                 "BUILD_VERSION": app.config["BUILD_VERSION"],
                 "TNA_FRONTEND_VERSION": app.config["TNA_FRONTEND_VERSION"],
+                "TNA_FRONTEND_JINJA_VERSION": app.config["TNA_FRONTEND_JINJA_VERSION"],
                 "COOKIE_DOMAIN": app.config["COOKIE_DOMAIN"],
                 "COOKIE_PREFERENCES_URL": app.config["COOKIE_PREFERENCES_URL"],
                 "COOKIE_PREFERENCES_SET_KEY": app.config["COOKIE_PREFERENCES_SET_KEY"],

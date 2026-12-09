@@ -142,7 +142,6 @@ export default defineConfig({
         exhibition: path.resolve(root, "src/scripts/exhibition.js"),
         footnotes: path.resolve(root, "src/scripts/footnotes.js"),
         media: path.resolve(root, "src/scripts/media.js"),
-        recordArticle: path.resolve(root, "src/scripts/record-article.js"),
         sentry: path.resolve(root, "src/scripts/sentry.js"),
       },
       output: {

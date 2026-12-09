@@ -25,29 +25,35 @@
     <div class="tna-scene-setter">{{ page_data.intro | tna_html | safe }}</div>
   </div>
   <div class="tna-column tna-column--full tna-!--margin-top-m">
-    <div class="tna-button-group">
-      {{ tnaButton({
-        'text': 'Help with your research',
-        'href': '/help-with-your-research/',
-        'iconSvg': icon('chevron-right'),
-        'rightAlignIcon': True,
-        'classes': 'tna-button--solid-hover'
-      }) }}
-      {{ tnaButton({
-        'text': 'Search the catalogue',
-        'href': 'https://discovery.nationalarchives.gov.uk/',
-        'iconSvg': icon('chevron-right'),
-        'rightAlignIcon': True,
-        'classes': 'tna-button--solid-hover'
-      }) }}
-      {{ tnaButton({
-        'text': 'Plan your visit',
-        'href': '/visit/',
-        'iconSvg': icon('chevron-right'),
-        'rightAlignIcon': True,
-        'classes': 'tna-button--solid-hover'
-      }) }}
-    </div>
+    <ul class="tna-button-group">
+      <li>
+        {{ tnaButton({
+          'text': 'Help with your research',
+          'href': '/help-with-your-research/',
+          'iconSvg': icon('chevron-right'),
+          'rightAlignIcon': True,
+          'classes': 'tna-button--solid-hover'
+        }) }}
+      </li>
+      <li>
+        {{ tnaButton({
+          'text': 'Search the catalogue',
+          'href': 'https://discovery.nationalarchives.gov.uk/',
+          'iconSvg': icon('chevron-right'),
+          'rightAlignIcon': True,
+          'classes': 'tna-button--solid-hover'
+        }) }}
+      </li>
+      <li>
+        {{ tnaButton({
+          'text': 'Plan your visit',
+          'href': '/visit/',
+          'iconSvg': icon('chevron-right'),
+          'rightAlignIcon': True,
+          'classes': 'tna-button--solid-hover'
+        }) }}
+      </li>
+    </ul>
   </div>
 </div>
 {%- endset %}

@@ -5,11 +5,11 @@
   },
   "type": "module",
   "dependencies": {
-    "@nationalarchives/frontend": "1.6.3",
+    "@nationalarchives/frontend": "1.7.0",
     "@sentry/browser": "^10.17.0",
-    "prismjs": "^1.30.0",
-    "video.js": "8.23.7",
-    "videojs-youtube": "^3.0.1"
+    "@videojs/html": "^10.0.1",
+    "@videojs/youtube-video": "^10.0.1",
+    "prismjs": "^1.30.0"
   },
   "devDependencies": {
     "sass": "^1.69.4",
