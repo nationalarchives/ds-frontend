@@ -16,4 +16,7 @@ class TemplateGlobalsTestCase(unittest.TestCase):
                 "{{ newsletter() }}"
             )
 
-        self.assertIn('<span class="tna-newsletter__icon">', result)
+        self.assertIn(
+            '<svg height="24" aria-hidden="true" focusable="false" class="fa fa-solid fa-envelope tna-newsletter__icon"',
+            result,
+        )

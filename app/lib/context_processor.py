@@ -48,7 +48,6 @@ def icon(name, classes="", type="solid", fixed_width=False):
     svg_path = os.path.join(
         current_app.root_path,
         "static",
-        "assets",
         "icons",
         f"{type}-fw" if fixed_width else type,
         f"{name}.svg",

@@ -13,7 +13,7 @@ class IconTestCase(unittest.TestCase):
         root = TemporaryDirectory()
         self.addCleanup(root.cleanup)
         self.app = Flask(__name__, root_path=root.name)
-        self.icons_path = Path(root.name) / "static" / "assets" / "icons"
+        self.icons_path = Path(root.name) / "static" / "icons"
         self.variants = (
             (icon, "solid", False),
             (icon_fw, "solid-fw", True),
