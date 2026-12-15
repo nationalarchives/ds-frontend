@@ -293,14 +293,14 @@ dotenv = ["python-dotenv"]
 
 [[package]]
 name = "idna"
-version = "3.20"
+version = "3.21"
 description = "Internationalized Domain Names in Applications (IDNA)"
 optional = false
-python-versions = ">=3.9"
+python-versions = ">=3.10"
 groups = ["main", "dev"]
 files = [
-    {file = "idna-3.20-py3-none-any.whl", hash = "sha256:ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c"},
-    {file = "idna-3.20.tar.gz", hash = "sha256:a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"},
+    {file = "idna-3.21-py3-none-any.whl", hash = "sha256:387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7"},
+    {file = "idna-3.21.tar.gz", hash = "sha256:13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"},
 ]
 
 [package.extras]
@@ -845,14 +845,14 @@ files = [
 
 [[package]]
 name = "tna-frontend-jinja"
-version = "1.7.0"
+version = "1.8.0"
 description = "TNA Frontend Jinja templates"
 optional = false
 python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "tna_frontend_jinja-1.7.0-py3-none-any.whl", hash = "sha256:0a8f5c6671eccd608055c310e584f98287986842c13faa97689e5a95d8f7ae91"},
-    {file = "tna_frontend_jinja-1.7.0.tar.gz", hash = "sha256:77690ca1a52f198e519d5481ab259ef2e4429e830661eea94e48f1a092d2e6a2"},
+    {file = "tna_frontend_jinja-1.8.0-py3-none-any.whl", hash = "sha256:b6aea32b2b76bb830c9d2677a7b8594f76aca49fac0c7cd8d574326233961098"},
+    {file = "tna_frontend_jinja-1.8.0.tar.gz", hash = "sha256:bbf10fcc5495a6982c280326da4ef8b980198e2e74448be1143b27bf4aa5e95c"},
 ]
 
 [package.dependencies]
@@ -931,4 +931,4 @@ watchdog = ["watchdog (>=2.3)"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.11"
-content-hash = "afaa58cffaea56ed5a03cc8d3dce6165b116edf2653b6645c8a924612f87dfcc"
+content-hash = "99cb125554c892fa6477c249720fa13e3c05cdc6b8f478fe6a92d2688f289566"
