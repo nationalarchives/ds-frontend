@@ -10,6 +10,7 @@
   {%- set chapters_file = properties.chapters_file if 'chapters_file' in properties else '' %}
   {%- set created_at = properties.created_at if 'created_at' in properties else '' %}
   {%- set duration = properties.duration if 'duration' in properties else '' %}
+  {%- set copyright = properties.copyright if 'copyright' in properties else '' %}
   {%- set transcript = properties.transcript if 'transcript' in properties else '' %}
   {%- set classes = properties.classes if 'classes' in properties else '' %}
   <div class="{{ classes }}" itemscope itemtype="https://schema.org/AudioObject">
@@ -33,6 +34,11 @@
     {%- endif %}
     {%- if duration %}
     <meta itemprop="duration" content="{{ duration | seconds_to_iso_8601_duration }}">
+    {%- endif %}
+    {%- if copyright %}
+    <div hidden itemprop="copyrightNotice">
+      {{ copyright | striptags }}
+    </div>
     {%- endif %}
     {%- if transcript %}
     <div hidden itemprop="transcript">
