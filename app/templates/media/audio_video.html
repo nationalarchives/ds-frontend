@@ -26,11 +26,11 @@
         <p class="tna-hgroup__supertitle">{{ media_data.media_type | capitalize }}</p>
         <h1 class="tna-hgroup__title">{{ media_data.title }}</h1>
       </hgroup>
-      {% if media_data.description %}
+      {%- if media_data.description %}
       <div class="tna-large-paragraph">
         {{ media_data.description | tna_html | safe }}
       </div>
-      {% endif %}
+      {%- endif %}
     </div>
   </div>
 
@@ -49,6 +49,7 @@
             'chapters_file': media_data.chapters_file,
             'created_at': media_data.created_at,
             'duration': media_data.duration,
+            'copyright': media_data.copyright,
             'transcript': media_data.transcript
           }) }}
         
@@ -65,11 +66,19 @@
             'chapters_file': media_data.chapters_file,
             'created_at': media_data.created_at,
             'duration': media_data.duration,
+            'copyright': media_data.copyright,
             'transcript': media_data.transcript
           }) }}
         {% else %}
         <p>Unknown format: {{ media_data.media_type }}</p>
         {% endif %}
+
+        {%- if media_data.copyright %}
+        <h2 class="tna-heading-l">Copyright</h2>
+        <div itemprop="copyrightNotice" class="tna-!--margin-bottom-xs tna-picture__copyright">
+          {{ media_data.copyright | tna_html | safe }}
+        </div>
+        {%- endif %}
         
         <div class="tna-aside tna-aside--tight tna-background-accent-light">
           <h2 class="tna-heading-m">Technical details</h2>
