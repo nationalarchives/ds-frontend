@@ -845,14 +845,14 @@ files = [
 
 [[package]]
 name = "tna-frontend-jinja"
-version = "1.8.0"
+version = "1.9.0"
 description = "TNA Frontend Jinja templates"
 optional = false
 python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "tna_frontend_jinja-1.8.0-py3-none-any.whl", hash = "sha256:b6aea32b2b76bb830c9d2677a7b8594f76aca49fac0c7cd8d574326233961098"},
-    {file = "tna_frontend_jinja-1.8.0.tar.gz", hash = "sha256:bbf10fcc5495a6982c280326da4ef8b980198e2e74448be1143b27bf4aa5e95c"},
+    {file = "tna_frontend_jinja-1.9.0-py3-none-any.whl", hash = "sha256:78610ffe365af5514bb3d88ab34cb5d6f8bf7edbffbc95262108b21968c40213"},
+    {file = "tna_frontend_jinja-1.9.0.tar.gz", hash = "sha256:f8ed7b045c2af757a3dda1226a49cbe20374a77cbd0b19cf856a1d3604bfcc8c"},
 ]
 
 [package.dependencies]
@@ -931,4 +931,4 @@ watchdog = ["watchdog (>=2.3)"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.11"
-content-hash = "99cb125554c892fa6477c249720fa13e3c05cdc6b8f478fe6a92d2688f289566"
+content-hash = "bc82e54b6fc805e01b11662604b3e5c2445e2c2346706cea003c348cb8379a8c"
