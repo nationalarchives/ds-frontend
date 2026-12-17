@@ -231,7 +231,7 @@ def html_markdown_page(path: str, preferred_content_type: str | None):
     # Render the page content
     page_content = render_content_page(page_data)
 
-    # If the preferred content type is Markdown, convert the HTML page content to Markdown
+    # If the preferred content type is Markdown and Markdown is not disabled, convert the HTML page content to Markdown
     if preferred_content_type == "text/markdown" and not g.get(
         "markdown_disabled", False
     ):

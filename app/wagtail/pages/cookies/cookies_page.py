@@ -1,7 +1,7 @@
 from flask import current_app, render_template
-from tna_utilities.flask import vary_by_cookies
 
 from app.lib.content_negotiation import disallow_markdown
+from app.lib.decorators import vary_by_cookies
 from app.wagtail.api import page_children
 
 
