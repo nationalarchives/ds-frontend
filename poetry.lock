@@ -766,14 +766,14 @@ fixture = ["fixtures"]
 
 [[package]]
 name = "sentry-sdk"
-version = "2.77.0"
+version = "2.78.0"
 description = "Python client for Sentry (https://sentry.io)"
 optional = false
 python-versions = ">=3.6"
 groups = ["main"]
 files = [
-    {file = "sentry_sdk-2.77.0-py3-none-any.whl", hash = "sha256:994e09dc433129323511c424c31f6f1a3c7ae2950c7b224d3cdea85d7b20d11e"},
-    {file = "sentry_sdk-2.77.0.tar.gz", hash = "sha256:23ae3aa73b440ad45f335a7e10218df73dce1a951d6e2743da7a03ad1f173870"},
+    {file = "sentry_sdk-2.78.0-py3-none-any.whl", hash = "sha256:721a5163207c012748aae4f6fd6a176f52ac4d7aab049d34847722ee339b2a37"},
+    {file = "sentry_sdk-2.78.0.tar.gz", hash = "sha256:225c677475350236a42a8ba4207b9635728ced91030fb3becfdc111dfbd1db97"},
 ]
 
 [package.dependencies]
@@ -863,14 +863,14 @@ wtforms = ["flask-wtf[email]"]
 
 [[package]]
 name = "tna-utilities"
-version = "1.9.0"
+version = "1.11.1"
 description = "A library of common National Archives Python functions"
 optional = false
-python-versions = ">=3.10"
+python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "tna_utilities-1.9.0-py3-none-any.whl", hash = "sha256:11c998c177e176aa064eacaedffaaba1491b7bbfc2da1597c4b31b2148ea2014"},
-    {file = "tna_utilities-1.9.0.tar.gz", hash = "sha256:4283180a935491839a3fff34e578a88e9790f44579984e1d163183579e0b23dc"},
+    {file = "tna_utilities-1.11.1-py3-none-any.whl", hash = "sha256:9ec2c386772f840ff12097e454c0d4551f77f9639df7e63c6691d7922a340ae2"},
+    {file = "tna_utilities-1.11.1.tar.gz", hash = "sha256:721a8ca51dce783cf8b270baf776682bd5c1d1eeb473f2f2721fafe27bfd1fc6"},
 ]
 
 [package.dependencies]
@@ -878,6 +878,7 @@ Flask = {version = "*", optional = true, markers = "extra == \"flask\""}
 requests = "*"
 
 [package.extras]
+django = ["Django (>=6,<7) ; python_version >= \"3.12\""]
 flask = ["Flask"]
 
 [[package]]
@@ -931,4 +932,4 @@ watchdog = ["watchdog (>=2.3)"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.11"
-content-hash = "bc82e54b6fc805e01b11662604b3e5c2445e2c2346706cea003c348cb8379a8c"
+content-hash = "95e46dacd7846b77b579b4c6659f300346efb3ac07582ab5d9058550d12c6313"

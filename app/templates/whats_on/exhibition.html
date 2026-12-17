@@ -16,7 +16,8 @@
 {%- from 'macros/wagtail_blocks/youtube_video.html' import wagtailYouTubeVideo -%}
 {%- from 'macros/wagtail_streamfield.html' import wagtail_streamfield -%}
 
-{%- set themeAccent = 'black' if page_data.mourning_notice else (page_data.accent_colour or 'green') -%}
+{# {%- set themeAccent = 'black' if page_data.mourning_notice else (page_data.accent_colour or 'green') -%} #}
+{%- set themeAccent = page_data.accent_colour or 'green' -%}
 
 {% block head %}
 {{ super() }}
