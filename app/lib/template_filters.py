@@ -5,6 +5,8 @@ from urllib.parse import quote_plus, unquote, urlparse
 
 from markdownify import markdownify
 from markupsafe import escape
+from tna_utilities.content import strip_wagtail_attributes
+from tna_utilities.content import tna_html as tna_html_util
 from tna_utilities.datetime import (
     get_date_from_string,
     pretty_date,
@@ -14,25 +16,15 @@ from tna_utilities.datetime import (
 from tna_utilities.datetime import is_today_or_future as tna_is_today_or_future
 from tna_utilities.string import slugify
 
-from .content_parser import (
-    add_abbreviations,
-    add_rel_to_external_links,
-    b_to_strong,
-    lists_to_tna_lists,
-    replace_line_breaks,
-    strip_wagtail_attributes,
-)
+from .content_parser import add_abbreviations
 
 
 def tna_html(s):
     if not s:
         return s
-    s = lists_to_tna_lists(s)
-    s = b_to_strong(s)
-    s = replace_line_breaks(s)
-    s = strip_wagtail_attributes(s)
+    s = tna_html_util(s)
     s = add_abbreviations(s)
-    return add_rel_to_external_links(s)
+    return s
 
 
 def url_encode(s):
