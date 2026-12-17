@@ -3,36 +3,6 @@ import re
 from app.lib.abbreviations import abbreviations
 
 
-def b_to_strong(html):
-    html = html.replace("<b>", "<strong>")
-    html = html.replace("<b ", "<strong ")
-    return html.replace("</b>", "</strong>")
-
-
-def lists_to_tna_lists(html):
-    html = html.replace("<ul>", '<ul class="tna-ul">')
-    # html = re.sub(r'<ul( class="([^"]*)")?>', r'<ul class="tna-ul \g<2>">', html)
-    return html.replace("<ol>", '<ol class="tna-ol">')
-
-
-def strip_wagtail_attributes(html):
-    return re.sub(r' data-block-key="([^"]*)"', "", html)
-
-
-def replace_line_breaks(html):
-    html = html.replace("\r\n", "<br>")
-    html = html.replace("<br/>", "<br>")
-    return html.replace("<br />", "<br>")
-
-
-def add_rel_to_external_links(html):
-    return re.sub(
-        r'<a href="(?!https:\/\/(www|discovery|webarchive)\.nationalarchives\.gov\.uk\/)',
-        '<a rel="noreferrer nofollow noopener" href="',
-        html,
-    )
-
-
 def replace_footnotes(html):
     return re.sub(
         r'<footnote[^>]*id="([\w\d\-]+)"[^>]*>\s*\[([\w\d]+)\]\s*</footnote>',
